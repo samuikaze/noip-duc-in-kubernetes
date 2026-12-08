@@ -11,6 +11,15 @@ if [ -f .env ]; then
     done < .env
 fi
 
-chmod +x /usr/local/bin/noip-duc
+# Pass credentials by environment variables so they won't show up in process arguments.
+# Line breaks are removed because secrets may be encoded with a trailing newline.
+strip_newlines() {
+    printf '%s' "$1" | tr -d '\r\n'
+}
 
-/usr/local/bin/noip-duc -g $DOMAINS -u $USERNAME -p $PASSWORD
+NOIP_USERNAME="$(strip_newlines "$USERNAME")"
+NOIP_PASSWORD="$(strip_newlines "$PASSWORD")"
+NOIP_HOSTNAMES="$(strip_newlines "$DOMAINS")"
+export NOIP_USERNAME NOIP_PASSWORD NOIP_HOSTNAMES
+
+exec /usr/local/bin/noip-duc

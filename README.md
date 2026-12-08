@@ -1,5 +1,8 @@
 # No-IP Dynamic DNS Update Client in Kubernetes
 
+<!-- markdownlint-disable MD028 -->
+<!-- markdownlint-disable MD033 -->
+
 This repository will describe how to deploy No-IP DUC to Kubernetes.
 
 > [!NOTE]
